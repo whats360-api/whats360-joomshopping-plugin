@@ -14,7 +14,7 @@ Current version: **1.0.0** · Joomla 5.x / 6.x · PHP 8.1+ · JoomShopping 5.x
 - Template placeholders for order number, customer name, total, status, items and store name.
 - Two connection modes: **Direct API** (your account token + device name) or **HookURL** (a receiving link you create in the dashboard).
 - On a fresh install the Created, Confirmed and Shipped alerts are already on; Delivered, Cancelled and Refunded start off until you switch them on.
-- Built-in AI button that writes the message template for you in Arabic, English or German.
+- Built-in AI button that writes the message for one order moment and one language, straight into the box that alert is sent from. It never sends and it never saves.
 - Read-only message log so you can see exactly what was sent, to which number, and what the gateway answered.
 - Nothing is sent twice: each order event is logged with its status so a repeated save does not resend the same alert.
 
@@ -46,18 +46,21 @@ Open **System → Plugins → System - Whats360 JS Alerts**:
 
 | Field | What to enter |
 | --- | --- |
-| Connection mode | `Webhook` or `Device token` |
-| Webhook URL | Your gateway endpoint, e.g. `https://api.whats360.live/webhook/send` |
-| Device token | The token from your dashboard |
-| Recipient number | The WhatsApp number that receives the alerts, in international format, e.g. `201234567890` |
-| Send for statuses | Tick the order statuses that should trigger a message |
-| Message template | The text to send. Placeholders are replaced per order (table below) |
+| How messages leave this site | **Direct API** (account token + device) or **HookURL** (a receiving link you created) |
+| API token | The access token from the dashboard. It is stored hidden and never shown again on the screen. |
+| Device | The device name the dashboard shows, for example `whats360user` |
+| HookURL | HookURL mode only: the receiving link of an **Incoming** webhook in the dashboard |
+| HookURL secret | Optional. Sent as the `X-Hook-Secret` header. |
+| Recipient number(s) | One or more numbers, one per line or separated by commas, international format, no `+`, no spaces, e.g. `201030741766`. `{customer_phone}` is allowed. |
+| Messages | One box for every order moment and every language. A box you leave empty sends the text the package ships, shown greyed inside the box. |
+| Send when an order is created / confirmed / shipped / delivered / cancelled / refunded | **Yes** or **No**, one switch per moment |
+| AI drafts | Optional, on its own tab. Turn it on, paste your own Google Gemini key, pick a moment, a tone and a language, and press **Write a draft**. The draft goes into that moment's box on the Templates tab and is never sent by the button. |
 
 Click **Save**. Then enable the plugin.
 
 ### 3. Send a test
 
-Use **Test send** in the plugin settings. A successful test shows the gateway response in the message log.
+Press **Send a test and show the answer** in the plugin settings. It needs at least one recipient number: with none saved it answers *Add a recipient number first* and sends nothing. A reply carrying the service's own body means the setup works, and the attempt appears in the log like every other send.
 
 ## Placeholders
 
@@ -107,7 +110,7 @@ Joomla 5 and Joomla 6. The update feed targets `(5\.|6\.)` and the code uses nam
 1. The system plugin is enabled and a token is saved.
 2. The recipient number is in international format with no `+` or spaces.
 3. **Components → Whats360 Alerts → Log** shows the attempt. A row with an error means the gateway rejected it; the response column has the reason.
-4. The order status is ticked in *Send for statuses*.
+4. The switch for that order moment is on, and the box for that moment and language either has text or is left empty so the shipped text is used.
 
 **Will a customer see these messages?**
 No. Messages go to the recipient number you configure, normally the store owner.
