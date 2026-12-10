@@ -31,7 +31,7 @@ Uninstalling removes all three and drops the log table.
 | Connection mode | Webhook or Device token |
 | Webhook URL | Your endpoint, e.g. `https://api.whats360.live/webhook/send` |
 | Device token | The token from your dashboard |
-| Recipient number | Alert number in international format, no `+`, no spaces, e.g. `201001857793` |
+| Recipient number | Alert number in international format, no `+`, no spaces, e.g. `201234567890` |
 | Send for statuses | Tick the statuses that should send a message |
 | Message template | The text to send, with placeholders |
 
@@ -46,26 +46,27 @@ In the plugin settings click **Send a test and show the answer**. A gateway repl
 | Placeholder | Replaced with |
 | --- | --- |
 | `{order_number}` | JoomShopping order number |
-| `{order_id}` | Internal order ID |
-| `{status}` | Status name in the order's language |
-| `{status_code}` | Raw code (`P`, `C`, `O`, `S`, `F`, `X`, `R`) |
-| `{customer_name}` | Customer name |
-| `{customer_phone}` | Billing phone |
-| `{customer_email}` | Billing email |
-| `{total}` | Order total with currency |
-| `{items}` | Item lines |
+| `{customer_name}` | Customer name (a language fallback when the order has none) |
+| `{order_total}` | Order total with its currency, two decimals |
+| `{order_currency}` | Currency code only |
+| `{order_status}` | Status name as the shop shows it |
+| `{order_date}` | Order date in the site's date format |
+| `{items_count}` | Number of items in the order |
+| `{payment_method}` | Payment method name |
+| `{customer_phone}` | Customer phone from the order |
+| `{order_url}` | Link to the order |
 | `{store_name}` | Store name from Joomla global config |
-| `{order_date}` | Order date |
-| `{site_url}` | Store URL |
+| `{site_name}` | Same as `{store_name}` (kept for older templates) |
 
 Example:
 
 ```
 New order #{order_number}
 Customer: {customer_name}
-Total: {total}
-Status: {status}
-{items}
+Total: {order_total}
+Status: {order_status}
+Items: {items_count}
+{order_url}
 ```
 
 ## 5. Statuses
