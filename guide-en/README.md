@@ -14,32 +14,35 @@ WhatsApp alerts for JoomShopping: every new order and every status change goes t
 3. Choose **Upload Package File**, pick the zip, click **Upload & Install**.
    If your host blocks uploads, use **Install from URL** with the release download link.
 4. The package installs three extensions and enables both plugins:
-   - `System - Whats360 JS Alerts` (settings and sending)
-   - `JoomShopping - Whats360 Alerts` (bridge that listens to order events)
-   - `com_whats360js` (message log)
+   - `Whats360 Order Alerts for JoomShopping - system` (settings, sending and the log screen)
+   - `Whats360 Order Alerts for JoomShopping - bridge` (the JoomShopping listener)
+   - `Whats360 Order Alerts for JoomShopping` (com_whats360js, the message log)
 
 Uninstalling removes all three and drops the log table.
 
-## 2. Connect your device
+## 2. Connect the plugin
 
-1. In the Whats360 dashboard pick the WhatsApp device that should receive alerts.
-2. Copy the **device token**, or the **webhook URL + secret** for your own gateway.
-3. In Joomla open **System → Plugins → System - Whats360 JS Alerts**.
+1. In the Whats360 dashboard open **Developers** and copy the **Access Token**. The device name is the one the dashboard shows for the phone that should receive the alerts.
+2. In Joomla open **System → Manage → Plugins**, filter for `Whats360`, and open **Whats360 Order Alerts for JoomShopping - system**.
 
 | Field | Value |
 | --- | --- |
-| Connection mode | Webhook or Device token |
-| Webhook URL | Your endpoint, e.g. `https://api.whats360.live/webhook/send` |
-| Device token | The token from your dashboard |
-| Recipient number | Alert number in international format, no `+`, no spaces, e.g. `201234567890` |
-| Send for statuses | Tick the statuses that should send a message |
+| How messages leave this site | **Direct API** (account token + device) or **HookURL** (a receiving link you created) |
+| API token | The access token from the dashboard. It is stored hidden and is never shown again on the screen. |
+| Device | The device name the dashboard shows, for example `whats360user` |
+| HookURL | HookURL mode only: the receiving link of an **Incoming** webhook in the dashboard |
+| HookURL secret | Optional. Sent as the `X-Hook-Secret` header. |
+| Recipient number(s) | One or more numbers, one per line or separated by commas, international format, no `+`, no spaces, e.g. `201234567890`. `{customer_phone}` is allowed. |
 | Message template | The text to send, with placeholders |
+| Send when an order is created / confirmed / shipped / delivered / cancelled / refunded | **Yes** or **No**, one switch per moment |
+
+On a fresh install **created**, **confirmed** and **shipped** are already **Yes**. **Delivered**, **cancelled** and **refunded** start at **No**, so a new install never messages about a moment the owner did not choose.
 
 Click **Save**, then make sure the plugin is enabled.
 
 ## 3. Test it
 
-In the plugin settings click **Send a test and show the answer**. A gateway reply in the log means the setup works.
+In the plugin settings click **Send a test and show the answer**. It needs at least one recipient number: with none saved it answers *Add a recipient number first* and sends nothing. A reply carrying the service's own body means the setup works, and the attempt appears in the log like every other send.
 
 ## 4. Placeholders
 
@@ -71,15 +74,19 @@ Items: {items_count}
 
 ## 5. Statuses
 
-| Code | Meaning |
+JoomShopping's statuses map to the six alert moments:
+
+| JoomShopping status | Alert moment |
 | --- | --- |
-| P | Pending |
-| C | Confirmed |
-| O | Paid |
-| S | Shipped |
-| F | Complete |
-| X | Cancelled |
-| R | Refunded |
+| New order, before any status is set | created |
+| Pending | no alert (there is no switch for it) |
+| Confirmed, Paid | confirmed |
+| Shipped | shipped |
+| Complete, Delivered | delivered |
+| Cancelled | cancelled |
+| Refunded | refunded |
+
+A shop that renamed its statuses is still matched by the words it uses (English, German or Arabic). A status the plugin cannot place writes a skipped row that says so, instead of sending the wrong message.
 
 ## 6. Updates
 
@@ -92,12 +99,12 @@ If a new version does not show up, open **System → Update → Update Sites**, 
 ## 7. Troubleshooting
 
 **Nothing arrives.**
-1. The system plugin is enabled and a token is saved.
+1. The system plugin is enabled and the token and device are saved (or the HookURL is).
 2. The recipient number is in international format, no `+` or spaces.
-3. **Components → Whats360 Alerts → Log** lists every attempt; the response column says why a send failed.
-4. The order status is ticked under *Send for statuses*.
+3. **Components → Whats360 Order Alerts → Message log** lists every attempt, newest first. The reason column says why nothing was sent; the response column holds the service's own answer.
+4. The switch for that moment is set to **Yes**.
 
-**Duplicate messages.** Check the JoomShopping bridge plugin is enabled once, and that the status is not ticked in more than one alert plugin.
+**Duplicate messages.** Check the bridge plugin is enabled once, and that the same moment is not switched on in more than one alert plugin.
 
 **Do customers see the messages?** No. They go to the recipient number you configure.
 
