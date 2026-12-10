@@ -32,13 +32,22 @@ Uninstalling removes all three and drops the log table.
 | Device | The device name the dashboard shows, for example `whats360user` |
 | HookURL | HookURL mode only: the receiving link of an **Incoming** webhook in the dashboard |
 | HookURL secret | Optional. Sent as the `X-Hook-Secret` header. |
-| Recipient number(s) | One or more numbers, one per line or separated by commas, international format, no `+`, no spaces, e.g. `201234567890`. `{customer_phone}` is allowed. |
-| Message template | The text to send, with placeholders |
+| Recipient number(s) | One or more numbers, one per line or separated by commas, international format, no `+`, no spaces, e.g. `201030741766`. `{customer_phone}` is allowed. |
+| Messages | One box for every order moment and every language. A box you leave empty sends the text the package ships, shown greyed inside the box. |
+| AI drafts | Optional, on its own tab. Turn it on, paste your own Google Gemini key, and press **Write a draft** to fill one message box. It never sends a message and never saves the form. |
 | Send when an order is created / confirmed / shipped / delivered / cancelled / refunded | **Yes** or **No**, one switch per moment |
 
 On a fresh install **created**, **confirmed** and **shipped** are already **Yes**. **Delivered**, **cancelled** and **refunded** start at **No**, so a new install never messages about a moment the owner did not choose.
 
 Click **Save**, then make sure the plugin is enabled.
+
+### Write a draft with AI
+
+AI drafts are off by default. On the **AI drafts** tab set **AI drafts** to **Yes**, paste your own key from Google AI Studio, pick a model, and press **Save**.
+
+Then, still on that tab, pick the order moment, the tone and the language. The line under the three boxes names the box the draft will fill, for example *Order created - ar-EG*, and that is the box the alert is sent from. Press **Write a draft**: the text goes into that box on the **Templates** tab, the screen switches there and opens it, and you read it and change it before saving.
+
+A box that already holds text is never replaced silently: the screen says so and asks first. If Google returns no text, the screen says the draft failed and nothing is written.
 
 ## 3. Test it
 
