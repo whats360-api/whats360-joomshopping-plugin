@@ -10,9 +10,10 @@ Current version: **1.0.0** · Joomla 5.x / 6.x · PHP 8.1+ · JoomShopping 5.x
 
 ## What it does
 
-- Sends a WhatsApp message when an order is created, confirmed, paid, shipped, completed, cancelled or refunded.
+- Sends a WhatsApp message when an order is created, confirmed, shipped, delivered, cancelled or refunded.
 - Template placeholders for order number, customer name, total, status, items and store name.
-- Two connection modes: **Webhook** (Whats360 gateway URL + token) or **Device token** (connect your own WhatsApp device).
+- Two connection modes: **Direct API** (your account token + device name) or **HookURL** (a receiving link you create in the dashboard).
+- On a fresh install the Created, Confirmed and Shipped alerts are already on; Delivered, Cancelled and Refunded start off until you switch them on.
 - Built-in AI button that writes the message template for you in Arabic, English or German.
 - Read-only message log so you can see exactly what was sent, to which number, and what the gateway answered.
 - Nothing is sent twice: each order event is logged with its status so a repeated save does not resend the same alert.
