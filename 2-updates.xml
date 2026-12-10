@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<updates>
+  <update>
+    <name>Whats360 Order Alerts for JoomShopping</name>
+    <description>WhatsApp order alerts for JoomShopping.</description>
+    <element>pkg_whats360_js_alerts</element>
+    <type>package</type>
+    <client>site</client>
+    <version>1.0.0</version>
+    <infourl title="Whats360 Order Alerts for JoomShopping">https://github.com/whats360-api/whats360-joomshopping-plugin</infourl>
+    <downloads>
+      <downloadurl type="full" format="zip">https://github.com/whats360-api/whats360-joomshopping-plugin/releases/download/v1.0.0/pkg_whats360_js_alerts-1.0.0.zip</downloadurl>
+    </downloads>
+    <targetplatform name="joomla" version="(5\.|6\.)" />
+    <php_minimum>8.1</php_minimum>
+    <sha256>a23f76188552a85ac25f8a33971ae02dca7a3d67e6692f8e8c63d56e782e51ec</sha256>
+    <size>143295</size>
+  </update>
+</updates>
