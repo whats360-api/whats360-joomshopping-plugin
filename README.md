@@ -48,9 +48,9 @@ Open **System → Plugins → System - Whats360 JS Alerts**:
 | Connection mode | `Webhook` or `Device token` |
 | Webhook URL | Your gateway endpoint, e.g. `https://api.whats360.live/webhook/send` |
 | Device token | The token from your dashboard |
-| Recipient number | The WhatsApp number that receives the alerts, in international format, e.g. `201001857793` |
+| Recipient number | The WhatsApp number that receives the alerts, in international format, e.g. `201234567890` |
 | Send for statuses | Tick the order statuses that should trigger a message |
-| Message template | The text to send. Placeholders below are replaced per order |
+| Message template | The text to send. Placeholders are replaced per order (table below) |
 
 Click **Save**. Then enable the plugin.
 
@@ -63,26 +63,27 @@ Use **Test send** in the plugin settings. A successful test shows the gateway re
 | Placeholder | Replaced with |
 | --- | --- |
 | `{order_number}` | JoomShopping order number |
-| `{order_id}` | Internal order ID |
-| `{status}` | Order status name in the order's language |
-| `{status_code}` | Raw status code (`P`, `C`, `O`, `S`, `F`, `X`, `R`) |
-| `{customer_name}` | Billing first + last name |
-| `{customer_phone}` | Billing phone |
-| `{customer_email}` | Billing email |
-| `{total}` | Order total with currency |
-| `{items}` | Item lines (`name x qty`) |
-| `{store_name}` | Your store name from Joomla global config |
-| `{order_date}` | Order creation date |
-| `{site_url}` | Store URL |
+| `{customer_name}` | Customer name (a language fallback when the order has none) |
+| `{order_total}` | Order total with its currency, two decimals |
+| `{order_currency}` | Currency code only |
+| `{order_status}` | Status name as the shop shows it |
+| `{order_date}` | Order date in the site's date format |
+| `{items_count}` | Number of items in the order |
+| `{payment_method}` | Payment method name |
+| `{customer_phone}` | Customer phone from the order |
+| `{order_url}` | Link to the order |
+| `{store_name}` | Store name from Joomla global config |
+| `{site_name}` | Same as `{store_name}` (kept for older templates) |
 
 Example template:
 
 ```
-طلب جديد #{order_number}
-العميل: {customer_name}
-الإجمالي: {total}
-الحالة: {status}
-{items}
+New order #{order_number}
+Customer: {customer_name}
+Total: {order_total}
+Status: {order_status}
+Items: {items_count}
+{order_url}
 ```
 
 ## Updates
