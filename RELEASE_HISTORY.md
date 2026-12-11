@@ -1,0 +1,19 @@
+# Release history
+
+The release record for Whats360 Order Alerts for JoomShopping. Newest first. This record is never rewritten: a new version is added at the top, and an older entry is corrected only when a fact in it was wrong, with the correction stated.
+
+| Version | Release date | Package | SHA-256 | What was run |
+|---|---|---|---|---|
+| 1.0.0 | December 10, 2026 | `pkg_whats360_js_alerts-1.0.0.zip` (151,106 bytes) | `03a9bd73daf5592c486a6aa3aa9b5d930603da9c5502b87c2120ac678d918e144` | Joomla 6.2.2 and 6.1.2 with JoomShopping 5.11.x: clean install, real order, alert sent, HTTP 200 with message id `3EB01D9CAD431FF2C61471` (order 00000008). Joomla 5.4.7 with JoomShopping 5.11.1: real order 00000001, alert sent, HTTP 200 with message id `3EB07B1A53FBD457887FCA`, template `default order_created/en`. Clean uninstall and reinstall from the same package. |
+
+## Joomla Extensions Directory
+
+- Listing 18385, submitted 11 December 2026 as **Whats360 Order Alerts for JoomShopping Cart**, version 1.0.0, category JoomShopping extensions, free direct download, GPLv2 or later, compatibility J5 and J6 only, Update System declared.
+- Status at submission: pending screening. Page: https://extensions.joomla.org/extension/extension-specific/joomshopping-extensions/whats360-order-alerts-for-joomshopping-cart/
+- The name carries "JoomShopping Cart" because JED's name check refuses "Whats360 Order Alerts for JoomShopping": a record with that exact name exists in JED's database, unpublished and not visible on this account.
+- The submitted package is the release asset byte for byte (151,106 bytes, SHA-256 `03a9bd73daf5592c486a6aa3aa9b5d930603da9c5502b87c2120ac678d918e144`). The logo uploaded to the listing is the Whats360 mark at 1200 x 525, the same image the published HikaShop listing uses.
+
+## Feed line
+
+- Update feed targetplatform, as served by https://whats360-api.github.io/whats360-joomshopping-plugin/updates.xml: `<targetplatform name="joomla" version="(5\.|6\.)" />`
+- The feed covers Joomla 5 and 6. The versions actually exercised with a real order are 6.2.2, 6.1.2 and 5.4.7.

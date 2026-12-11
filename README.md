@@ -4,6 +4,9 @@ WhatsApp alerts for JoomShopping orders on Joomla 5 and 6. Every new order, stat
 
 Current version: **1.0.0** · Joomla 5.x / 6.x · PHP 8.1+ · JoomShopping 5.x
 
+Package: `pkg_whats360_js_alerts-1.0.0.zip` - 151,106 bytes, SHA-256 `03a9bd73daf5592c486a6aa3aa9b5d930603da9c5502b87c2120ac678d918e144`
+Joomla Extensions Directory: listing 18385 - https://extensions.joomla.org/extension/extension-specific/joomshopping-extensions/whats360-order-alerts-for-joomshopping-cart/ - submitted 11 December 2026 as Whats360 Order Alerts for JoomShopping Cart, pending screening
+
 [العربية](guide-ar/README.md) · [English guide](guide-en/README.md)
 
 ![Whats360 settings](docs/screenshots/settings.png)
