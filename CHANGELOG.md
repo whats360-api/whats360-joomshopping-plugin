@@ -11,3 +11,4 @@ First release.
 - Read-only message log with the gateway response for every attempt.
 - Self-hosted update server so Joomla shows new versions.
 - Joomla 5 and 6, PHP 8.1+, JoomShopping 5.x.
+- Submitted to the Joomla Extensions Directory as listing 18385, Whats360 Order Alerts for JoomShopping Cart, on 11 December 2026; pending screening.
