@@ -54,7 +54,7 @@ Open **System → Plugins → System - Whats360 JS Alerts**:
 | Device | The device name the dashboard shows, for example `whats360user` |
 | HookURL | HookURL mode only: the receiving link of an **Incoming** webhook in the dashboard |
 | HookURL secret | Optional. Sent as the `X-Hook-Secret` header. |
-| Recipient number(s) | One or more numbers, one per line or separated by commas, international format, no `+`, no spaces, e.g. `201234567890`. `{customer_phone}` is allowed. |
+| Recipient number(s) | One or more numbers, one per line or separated by commas, international format, no `+`, no spaces, e.g. `201030741766`. `{customer_phone}` is allowed. |
 | Messages | One box for every order moment and every language. A box you leave empty sends the text the package ships, shown greyed inside the box. |
 | Send when an order is created / confirmed / shipped / delivered / cancelled / refunded | **Yes** or **No**, one switch per moment |
 | AI drafts | Optional, on its own tab. Turn it on, paste your own Google Gemini key, pick a moment, a tone and a language, and press **Write a draft**. The draft goes into that moment's box on the Templates tab and is never sent by the button. |
