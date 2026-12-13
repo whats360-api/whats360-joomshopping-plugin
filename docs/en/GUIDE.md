@@ -57,7 +57,7 @@ The values that decide whether a message can leave the site.
 | Device | text | empty | The device name the dashboard shows, for example `whats360user`. |
 | HookURL | URL | empty | HookURL mode only: the receiving link of an **Incoming** webhook in the dashboard. |
 | HookURL secret | password | empty | Optional. Sent as the `X-Hook-Secret` header. |
-| Recipient number(s) | textarea | empty | One or more numbers, one per line or separated by commas, international format, no `+`, no spaces, for example `201234567890`. `{customer_phone}` is allowed. |
+| Recipient number(s) | textarea | empty | One or more numbers, one per line or separated by commas, international format, no `+`, no spaces, for example `201030741766`. `{customer_phone}` is allowed. |
 | Send a test and show the answer | button | none | Sends one real message and shows the gateway's answer. It needs at least one recipient number: with none saved it answers *Add a recipient number first* and sends nothing. |
 
 ### Plugin tab: moments
@@ -145,7 +145,7 @@ Three things have to be true before a message can go out: a Whats360 account wit
 3. Leave **Service address** at its default and **How messages leave this site** on **Direct API**.
 4. Paste the token into **API token**. The box is blank on load even when a token is saved; the line under it says whether a value is stored. Leave it empty to keep the saved one.
 5. Type the device into **Device**. It is the device the dashboard shows for the phone that should send; a device has to be connected to a phone once, with the pairing code in the dashboard, and after that it stays connected.
-6. Add the numbers that receive the alert in **Recipients**, one per line or separated by commas, with the country code and no leading zero (for example `201234567890`). `{customer_phone}` on a line of its own adds the number on the order.
+6. Add the numbers that receive the alert in **Recipients**, one per line or separated by commas, with the country code and no leading zero (for example `201030741766`). `{customer_phone}` on a line of its own adds the number on the order.
 7. Press **Save**, then press **Send a test and show the answer**. The answer is the service's own reply: `success: true` and a `chat_jid` means it went out. The test costs one message on your plan and is logged like any other send.
 8. If you would rather not keep a token on the site, use HookURL mode instead: create an **Incoming** webhook in the dashboard, paste its link into **HookURL**, set its **Field Mapping** to the top-level fields `phone`, `message` and `name`, and put `{{message_field}}` in its **WhatsApp auto reply** box. A link with no webhook behind it answers 200 and sends nothing.
 
@@ -256,7 +256,7 @@ Whats360 Order Alerts for JoomShopping Cart is free software under the GNU Gener
 
 - Account and dashboard: https://whats360.live/user/
 - Open a ticket: https://whats360.live/user/tickets
-- WhatsApp support: 201234567890 ([start a chat](https://wa.me/201234567890))
+- WhatsApp support: 201030741766 ([start a chat](https://wa.me/201030741766))
 - Terms: https://affiegy.com/whats360-terms/
 - Privacy policy: https://whats360.live/privacy
 
