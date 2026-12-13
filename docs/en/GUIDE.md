@@ -248,7 +248,7 @@ Start at the log: **Components**, **Whats360 Alerts**, **Log**
 
 ## 9. Notes for this version
 
-This is the first release, 1.0.0. The JED listing 18385 was submitted on 11 December 2026 and is pending screening; until it is approved, the release on this repository is the only place the package is published. The package registers its own update server, so a site that installs 1.0.0 is offered later versions under **System**, **Update**.
+This is the first release, 1.0.0. The JED listing 18385 was submitted on 11 December 2026 and is pending review; until it is approved, the release on this repository is the only place the package is published. The package registers its own update server, so a site that installs 1.0.0 is offered later versions under **System**, **Update**.
 
 ## 10. Support and licence
 

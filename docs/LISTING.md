@@ -71,7 +71,7 @@ Requirements: Joomla 5 or 6, JoomShopping 5.x, PHP 8.1 or later, and a Whats360 
 | PHP | 8.1 or later |
 | Store | JoomShopping 5.x |
 | Licence | GNU GPL v2 or later |
-| JED listing | 18385 — submitted 11 December 2026, pending screening |
+| JED listing | 18385 — submitted 11 December 2026, pending review |
 | Support | https://whats360.live/user/tickets |
 
 ---
@@ -138,5 +138,5 @@ Items: {items_count}
 | PHP | 8.1 أو أحدث |
 | المتجر | جوم شوبينج 5.x |
 | الرخصة | GNU GPL الإصدار 2 أو أحدث |
-| صفحة JED | 18385 — أُرسلت في 11 ديسمبر 2026 وهي قيد الفحص |
+| صفحة JED | 18385 — أُرسلت في 11 ديسمبر 2026 وهي قيد المراجعة |
 | الدعم | https://whats360.live/user/tickets |

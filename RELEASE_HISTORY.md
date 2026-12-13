@@ -19,6 +19,7 @@ The release record for Whats360 Order Alerts for JoomShopping. Newest first. Thi
 
 - Listing 18385, submitted 11 December 2026 as **Whats360 Order Alerts for JoomShopping Cart**, version 1.0.0, category JoomShopping extensions, free direct download, GPLv2 or later, compatibility J5 and J6 only, Update System declared.
 - Status at submission: pending screening. Page: https://extensions.joomla.org/extension/extension-specific/joomshopping-extensions/whats360-order-alerts-for-joomshopping-cart/
+- Status on 13 December 2026, read from the JED account: pending review. The listing carries version 1.0.0.
 - The name carries "JoomShopping Cart" because JED's name check refuses "Whats360 Order Alerts for JoomShopping": a record with that exact name exists in JED's database, unpublished and not visible on this account.
 - The submitted package is the release asset byte for byte (151,106 bytes, SHA-256 `03a9bd73daf5592c486a6aa3aa9b5d930603da9c5502b87c2120ac678d918e144`). The logo uploaded to the listing is the Whats360 mark at 1200 x 525, the same image the published HikaShop listing uses.
 
