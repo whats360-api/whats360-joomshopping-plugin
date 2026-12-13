@@ -133,3 +133,8 @@ The token is stored in the plugin parameters and never written to the log or sho
 ## License
 
 GNU General Public License version 2 or later. See [LICENSE.txt](LICENSE.txt).
+
+## Contact / التواصل
+
+- Whats360 business WhatsApp: **+201030741766**
+- WhatsApp link: **https://wa.me/201030741766**
