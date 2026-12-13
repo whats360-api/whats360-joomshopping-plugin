@@ -7,7 +7,7 @@ Current version: **1.0.0** · Joomla 5.x / 6.x · PHP 8.1+ · JoomShopping 5.x
 Package: `pkg_whats360_js_alerts-1.0.0.zip` - 151,106 bytes, SHA-256 `03a9bd73daf5592c486a6aa3aa9b5d930603da9c5502b87c2120ac678d918e144`
 Joomla Extensions Directory: listing 18385 - https://extensions.joomla.org/extension/extension-specific/joomshopping-extensions/whats360-order-alerts-for-joomshopping-cart/ - submitted 11 December 2026 as Whats360 Order Alerts for JoomShopping Cart, pending screening
 
-[العربية](guide-ar/README.md) · [English guide](guide-en/README.md)
+[العربية](docs/ar/GUIDE.md) · [English guide](docs/en/GUIDE.md)
 
 ![Whats360 settings](docs/screenshots/settings.png)
 
@@ -127,7 +127,7 @@ The token is stored in the plugin parameters and never written to the log or sho
 ## Support
 
 - Issues: [GitHub issues](https://github.com/whats360-api/whats360-joomshopping-plugin/issues)
-- Guides: [Arabic](guide-ar/README.md) · [English](guide-en/README.md)
+- Guides: [Arabic](docs/ar/GUIDE.md) · [English](docs/en/GUIDE.md)
 - Website: [affiegy.com/whats360-plugins](https://affiegy.com/whats360-plugins/)
 
 ## License

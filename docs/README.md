@@ -19,7 +19,7 @@ Version covered: **1.0.0**. Package: `pkg_whats360_js_alerts-1.0.0.zip`.
 Other documentation in this repository:
 
 - [../README.md](../README.md) — the repository overview, install, setup and FAQ
-- [../guide-en/README.md](../guide-en/README.md) — the English step-by-step guide
-- [../guide-ar/README.md](../guide-ar/README.md) — الدليل العربي خطوة بخطوة
+- [../guide-en/README.md](../guide-en/README.md) — the 4-page printable English extract; the canonical text is [en/GUIDE.md](en/GUIDE.md)
+- [../guide-ar/README.md](../guide-ar/README.md) — مقتطف عربي للطباعة في أربع صفحات؛ والنص المرجعي هو [ar/GUIDE.md](ar/GUIDE.md)
 - [../COMPATIBILITY.md](../COMPATIBILITY.md) — Joomla, PHP and JoomShopping versions, and the events the bridge listens to
 - [../CHANGELOG.md](../CHANGELOG.md) — version by version

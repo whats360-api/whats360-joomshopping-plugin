@@ -92,6 +92,50 @@ Optional. It fills one message box and stops: it never sends and never saves the
 | Moment, tone and language | lists | the first moment, friendly, the site language | Choose which moment's box the draft fills, in which tone and which language. The line under the boxes names the box it will fill, for example *Order created - ar-EG*. |
 | Write a draft | button | none | Writes the draft into that moment's box, switches to the Templates tab and opens it for you to read and edit. A box that already holds text is never replaced silently: the screen says so and asks first. |
 
+### Placeholders
+
+| Placeholder | Replaced with |
+|---|---|
+| `{order_number}` | JoomShopping order number |
+| `{customer_name}` | Customer name (a language fallback when the order has none) |
+| `{order_total}` | Order total with its currency, two decimals |
+| `{order_currency}` | Currency code only |
+| `{order_status}` | Status name as the shop shows it |
+| `{order_date}` | Order date in the site's date format |
+| `{items_count}` | Number of items in the order |
+| `{payment_method}` | Payment method name |
+| `{customer_phone}` | Customer phone from the order |
+| `{order_url}` | Link to the order |
+| `{store_name}` | Store name from Joomla global config |
+| `{site_name}` | Same as `{store_name}`, kept for older templates |
+
+Example:
+
+```
+New order #{order_number}
+Customer: {customer_name}
+Total: {order_total}
+Status: {order_status}
+Items: {items_count}
+{order_url}
+```
+
+### Statuses
+
+JoomShopping's statuses map to the six alert moments:
+
+| JoomShopping status | Alert moment |
+|---|---|
+| New order, before any status is set | created |
+| Pending | no alert (there is no switch for it) |
+| Confirmed, Paid | confirmed |
+| Shipped | shipped |
+| Complete, Delivered | delivered |
+| Cancelled | cancelled |
+| Refunded | refunded |
+
+A shop that renamed its statuses is still matched by the words it uses (English, German or Arabic). A status the plugin cannot place writes a skipped row that says so, instead of sending the wrong message.
+
 ## 5. Connecting WhatsApp
 
 Three things have to be true before a message can go out: a Whats360 account with a token, a device on that account that is connected to a phone, and at least one recipient number. This section does them in order.
